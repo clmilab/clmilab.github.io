@@ -36,7 +36,7 @@ export function NewsPage() {
         <div
           role="tablist"
           aria-label="Filter news by category"
-          className="flex flex-wrap items-center gap-2 pb-8 border-b border-slate-200 dark:border-slate-800"
+          className="flex flex-wrap items-center gap-2 pb-8 border-b border-slate-200/80 dark:border-white/[0.08]"
         >
           {NEWS_CATEGORIES.map((category) => (
             <button
@@ -45,10 +45,10 @@ export function NewsPage() {
               role="tab"
               aria-selected={selectedCategory === category}
               onClick={() => setSelectedCategory(category)}
-              className={`px-3.5 py-2 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
+              className={`px-4 py-2 rounded-full text-xs font-medium border transition-all whitespace-nowrap shrink-0 ${
                 selectedCategory === category
-                  ? 'bg-[#0F2942] border-[#0F2942] text-white dark:bg-blue-600 dark:border-blue-600'
-                  : 'bg-white dark:bg-[#0E1525] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-600'
+                  ? 'bg-slate-950 border-slate-950 text-white dark:bg-white dark:border-white dark:text-slate-950 shadow-xs'
+                  : 'bg-white dark:bg-white/[0.04] border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-white/25'
               }`}
             >
               {category === 'All' ? 'All Updates' : category}
@@ -56,29 +56,37 @@ export function NewsPage() {
           ))}
         </div>
 
-        <div className="mt-8 bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800">
+        <div className="mt-8 space-y-4">
           {filtered.length > 0 ? (
             filtered.map((item) => (
-              <article key={item.id} className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-                <div className="md:col-span-3 space-y-1 text-xs text-slate-500 dark:text-slate-400">
-                  <time dateTime={item.isoDate} className="block font-mono tabular-nums font-medium text-slate-700 dark:text-slate-300">
+              <article
+                key={item.id}
+                className="group rounded-2xl bg-white dark:bg-[#0D1424]/90 border border-slate-200/80 dark:border-white/[0.08] hover:border-blue-500/40 dark:hover:border-blue-400/35 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-start transition-all"
+              >
+                <div className="md:col-span-3 flex flex-wrap md:flex-col items-start gap-2 text-xs">
+                  <time
+                    dateTime={item.isoDate}
+                    className="px-3 py-1 rounded-full font-mono tabular-nums font-medium bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200"
+                  >
                     {item.date}
                   </time>
-                  <span className="block">{item.category}</span>
+                  <span className="px-3 py-1 rounded-full font-medium bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300">
+                    {item.category}
+                  </span>
                 </div>
 
                 <div className="md:col-span-9 space-y-2.5">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                  <h2 className="text-lg font-semibold text-slate-950 dark:text-white leading-snug">
                     {item.title}
                   </h2>
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
                     {item.summary}
                   </p>
                   {item.linkPath && item.linkLabel && (
-                    <div className="pt-1">
+                    <div className="pt-2">
                       <Link
                         to={item.linkPath}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0F2942] dark:text-blue-400 hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 dark:text-blue-400 group-hover:gap-2.5 transition-all"
                       >
                         <span>{item.linkLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -89,14 +97,14 @@ export function NewsPage() {
               </article>
             ))
           ) : (
-            <div className="p-12 text-center">
+            <div className="rounded-3xl bg-white dark:bg-[#0D1424]/90 border border-slate-200/80 dark:border-white/[0.08] p-12 text-center">
               <p className="text-sm text-slate-600 dark:text-slate-300">
                 No updates currently listed under {selectedCategory}.
               </p>
               <button
                 type="button"
                 onClick={() => setSelectedCategory('All')}
-                className="mt-4 px-4 py-2 text-xs font-semibold bg-[#0F2942] dark:bg-blue-600 text-white"
+                className="mt-4 px-5 py-2.5 rounded-full text-xs font-semibold bg-slate-950 dark:bg-white text-white dark:text-slate-950"
               >
                 Show all updates
               </button>

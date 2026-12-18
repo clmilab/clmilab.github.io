@@ -1,110 +1,92 @@
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 import { RESEARCH_AREAS } from '../data/researchAreas';
 import { SITE_CONFIG } from '../data/site';
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#05080F] text-slate-600 dark:text-slate-400">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200 dark:border-slate-800">
+    <footer className="relative overflow-hidden border-t border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#050811] text-slate-600 dark:text-slate-400">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[42rem] h-48 rounded-full bg-gradient-to-r from-blue-500/10 via-cyan-400/10 to-indigo-500/10 blur-3xl"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200/80 dark:border-white/[0.08]">
           {/* Branding & Mission */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <svg
-                viewBox="0 0 32 32"
-                className="w-6 h-6 text-[#0F2942] dark:text-blue-400 shrink-0"
-                fill="none"
-                aria-hidden="true"
-              >
-                <rect x="2" y="2" width="28" height="28" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="11" cy="11" r="3" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="21" cy="21" r="3" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M13.5 13.5 L18.5 18.5 M21 11 L11 21" stroke="currentColor" strokeWidth="1.25" />
-              </svg>
-              <span className="font-editorial text-lg font-semibold text-slate-900 dark:text-slate-100">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 dark:from-blue-500 dark:via-blue-600 dark:to-cyan-500 flex items-center justify-center text-white shrink-0">
+                <svg viewBox="0 0 32 32" className="w-4.5 h-4.5" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="3" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="22" cy="22" r="3" stroke="currentColor" strokeWidth="2" />
+                  <path d="M12.5 12.5 L19.5 19.5 M20.5 11.5 L11.5 20.5" stroke="currentColor" strokeWidth="1.6" />
+                </svg>
+              </div>
+              <span className="font-editorial text-lg font-semibold text-slate-900 dark:text-white">
                 {SITE_CONFIG.shortName}
               </span>
             </div>
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               {SITE_CONFIG.fullName}
             </p>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-sm">
               Advancing foundational and applied research in natural language processing, multimodal intelligence,
               computer vision, and trustworthy AI systems.
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-500 leading-relaxed max-w-sm">
-              {SITE_CONFIG.affiliation.department}
-              <br />
-              {SITE_CONFIG.affiliation.university}
-            </p>
+            <div className="pt-1 text-xs text-slate-500 dark:text-slate-500 leading-relaxed max-w-sm">
+              <p>{SITE_CONFIG.affiliation.department}</p>
+              <p>{SITE_CONFIG.affiliation.university}</p>
+            </div>
           </div>
 
           {/* Quick Navigation */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-900 dark:text-slate-200">
               Laboratory
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link to="/" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link to="/research" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Research Areas
-                </Link>
-              </li>
-              <li>
-                <Link to="/publications" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Publications
-                </Link>
-              </li>
-              <li>
-                <Link to="/people" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  People
-                </Link>
-              </li>
-              <li>
-                <Link to="/projects" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link to="/news" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  News &amp; Updates
-                </Link>
-              </li>
-              <li>
-                <Link to="/join" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Join Us
-                </Link>
-              </li>
+              {[
+                { label: 'Home', to: '/' },
+                { label: 'Research Areas', to: '/research' },
+                { label: 'Publications', to: '/publications' },
+                { label: 'People', to: '/people' },
+                { label: 'Projects', to: '/projects' },
+                { label: 'News & Updates', to: '/news' },
+                { label: 'Join Us', to: '/join' }
+              ].map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="hover:text-slate-950 dark:hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Research Areas */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-900 dark:text-slate-200">
               Research Themes
             </h3>
-            <ul className="mt-4 space-y-2 text-sm">
+            <ul className="mt-4 space-y-2.5 text-sm">
               {RESEARCH_AREAS.slice(0, 6).map((area) => (
                 <li key={area.id}>
                   <Link
                     to={`/research/${area.slug}`}
-                    className="hover:text-slate-900 dark:hover:text-white transition-colors"
+                    className="hover:text-slate-950 dark:hover:text-white transition-colors"
                   >
                     {area.shortTitle}
                   </Link>
                 </li>
               ))}
-              <li>
+              <li className="pt-1">
                 <Link
                   to="/research"
-                  className="text-[#0F2942] dark:text-blue-400 font-medium hover:underline"
+                  className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 font-medium hover:underline"
                 >
-                  All 9 research areas
+                  <span>All {RESEARCH_AREAS.length} research areas</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
             </ul>
@@ -112,7 +94,7 @@ export function Footer() {
 
           {/* Contact & Academic Profiles */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-900 dark:text-slate-200">
               Contact &amp; Profiles
             </h3>
             <div className="text-sm space-y-1.5">
@@ -121,26 +103,26 @@ export function Footer() {
               <p className="pt-1">
                 <Link
                   to="/contact"
-                  className="text-[#0F2942] dark:text-blue-400 font-medium hover:underline"
+                  className="text-blue-700 dark:text-blue-400 font-medium hover:underline"
                 >
                   {SITE_CONFIG.contact.generalEmail}
                 </Link>
               </p>
             </div>
-            <ul className="pt-2 space-y-1.5 text-sm">
+            <div className="pt-2 flex flex-wrap gap-2">
               {SITE_CONFIG.socialLinks.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-slate-900 dark:hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </a>
-                </li>
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-white/25 hover:text-slate-950 dark:hover:text-white transition-all"
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-60" />
+                </a>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 

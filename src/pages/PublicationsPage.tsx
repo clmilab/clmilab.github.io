@@ -66,24 +66,24 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {/* Search and Filter Controls */}
-        <div className="bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+        <div className="rounded-2xl bg-white dark:bg-[#0D1424]/90 border border-slate-200/80 dark:border-white/[0.08] p-5 sm:p-6 shadow-xs">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-5">
               <label
                 htmlFor="pub-search"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
+                className="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
               >
                 Search Publications
               </label>
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="pub-search"
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Title, author, venue, or DOI..."
-                  className="w-full pl-9 pr-3 py-2 text-sm bg-[#FAFBFD] dark:bg-[#070B14] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-[#0F2942] dark:focus:border-blue-400"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm bg-[#FBFBF9] dark:bg-[#060913] border border-slate-200/90 dark:border-white/[0.1] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 dark:focus:border-blue-400"
                 />
               </div>
             </div>
@@ -91,7 +91,7 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
             <div className="md:col-span-2">
               <label
                 htmlFor="pub-year"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
+                className="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
               >
                 Year
               </label>
@@ -99,7 +99,7 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
                 id="pub-year"
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#FAFBFD] dark:bg-[#070B14] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#0F2942] dark:focus:border-blue-400"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FBFBF9] dark:bg-[#060913] border border-slate-200/90 dark:border-white/[0.1] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 dark:focus:border-blue-400"
               >
                 <option value="all">All Years</option>
                 {years.map((y) => (
@@ -113,7 +113,7 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
             <div className="md:col-span-3">
               <label
                 htmlFor="pub-area"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
+                className="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
               >
                 Research Area
               </label>
@@ -121,7 +121,7 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
                 id="pub-area"
                 value={selectedArea}
                 onChange={(e) => setSelectedArea(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#FAFBFD] dark:bg-[#070B14] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#0F2942] dark:focus:border-blue-400"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FBFBF9] dark:bg-[#060913] border border-slate-200/90 dark:border-white/[0.1] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 dark:focus:border-blue-400"
               >
                 <option value="all">All Research Areas</option>
                 {RESEARCH_AREAS.map((area) => (
@@ -135,7 +135,7 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
             <div className="md:col-span-2">
               <label
                 htmlFor="pub-type"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
+                className="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
               >
                 Type
               </label>
@@ -143,7 +143,7 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
                 id="pub-type"
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#FAFBFD] dark:bg-[#070B14] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#0F2942] dark:focus:border-blue-400"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FBFBF9] dark:bg-[#060913] border border-slate-200/90 dark:border-white/[0.1] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 dark:focus:border-blue-400"
               >
                 <option value="all">All Types</option>
                 {PUBLICATION_TYPES.map((t) => (
@@ -155,15 +155,15 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
             </div>
           </div>
 
-          <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-mono tabular-nums">
+          <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] font-mono tabular-nums">
               Showing {filtered.length} of {PUBLICATIONS.length} records
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 font-medium text-[#0F2942] dark:text-blue-400 hover:underline"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium text-blue-700 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset filters</span>
@@ -172,17 +172,17 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
           </div>
         </div>
 
-        {/* Typography-focused Bibliography List */}
+        {/* Bibliography List */}
         <div className="mt-8">
           {filtered.length > 0 ? (
-            <div className="bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 px-6 sm:px-8 py-2">
+            <div className="rounded-3xl bg-white dark:bg-[#0D1424]/90 border border-slate-200/80 dark:border-white/[0.08] px-5 sm:px-8 py-3 shadow-xs">
               {filtered.map((pub) => (
                 <PublicationRow key={pub.id} publication={pub} onInspect={onInspectPublication} />
               ))}
             </div>
           ) : (
-            <div className="bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 p-12 text-center">
-              <p className="text-base font-medium text-slate-900 dark:text-slate-100">
+            <div className="rounded-3xl bg-white dark:bg-[#0D1424]/90 border border-slate-200/80 dark:border-white/[0.08] p-12 text-center">
+              <p className="text-base font-semibold text-slate-950 dark:text-white">
                 No publications match your selected filters.
               </p>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
@@ -191,7 +191,7 @@ export function PublicationsPage({ onInspectPublication }: PublicationsPageProps
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-5 px-4 py-2 text-xs font-semibold bg-[#0F2942] dark:bg-blue-600 text-white hover:bg-[#173B5E] dark:hover:bg-blue-500 transition-colors"
+                className="mt-5 px-5 py-2.5 rounded-full text-xs font-semibold bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-blue-700 transition-colors"
               >
                 Clear all filters
               </button>

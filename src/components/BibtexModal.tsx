@@ -34,24 +34,24 @@ export function BibtexModal({ publication, onClose }: BibtexModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="bibtex-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8"
+        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#0D1424] border border-slate-200/80 dark:border-white/[0.1] shadow-2xl p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-white/[0.08]">
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase tracking-wider bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300">
               Citation &amp; Abstract · {publication.year}
-            </p>
+            </span>
             <h3
               id="bibtex-modal-title"
-              className="mt-1.5 text-lg font-semibold text-slate-900 dark:text-slate-100 leading-snug"
+              className="mt-2.5 text-lg font-semibold text-slate-950 dark:text-white leading-snug"
             >
               {publication.title}
             </h3>
@@ -60,7 +60,7 @@ export function BibtexModal({ publication, onClose }: BibtexModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close citation dialog"
-            className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors"
+            className="p-2 rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100/80 dark:bg-white/[0.05] hover:bg-slate-200/70 dark:hover:bg-white/[0.1] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -68,7 +68,7 @@ export function BibtexModal({ publication, onClose }: BibtexModalProps) {
 
         <div className="mt-5 space-y-5">
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Abstract
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -78,24 +78,24 @@ export function BibtexModal({ publication, onClose }: BibtexModalProps) {
 
           <div>
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 BibTeX Record
               </h4>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 hover:bg-blue-700 dark:bg-white/10 dark:hover:bg-blue-500 text-white transition-colors whitespace-nowrap shrink-0"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied BibTeX' : 'Copy BibTeX'}</span>
               </button>
             </div>
-            <pre className="mt-2 p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-800 dark:text-slate-200 overflow-x-auto leading-relaxed">
+            <pre className="mt-2.5 p-4 rounded-xl bg-slate-50 dark:bg-[#060913] border border-slate-200/80 dark:border-white/[0.08] text-xs font-mono text-slate-800 dark:text-slate-200 overflow-x-auto leading-relaxed">
               {publication.bibtex}
             </pre>
           </div>
 
-          <div className="pt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span className="font-mono">DOI: {publication.doi}</span>
             <span>{publication.isPlaceholderRecord ? 'Sample Placeholder Entry' : 'Verified Record'}</span>
           </div>

@@ -20,7 +20,7 @@ export function ResearchVisual({
 
   return (
     <div
-      className={`relative overflow-hidden bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${aspectClass} ${className}`}
+      className={`relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/70 dark:border-white/[0.08] ${aspectClass} ${className}`}
     >
       {!failed ? (
         <img
@@ -29,10 +29,10 @@ export function ResearchVisual({
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setFailed(true)}
-          className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50/40 dark:from-slate-900 dark:via-slate-950 dark:to-blue-950/30 p-6">
+        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50/60 dark:from-slate-900 dark:via-slate-950 dark:to-blue-950/40 p-6">
           <MotifSvg motif={motif} />
         </div>
       )}
@@ -48,7 +48,7 @@ function MotifSvg({ motif }: { motif: ResearchArea['motif'] }) {
       fill="none"
       aria-hidden="true"
     >
-      <rect x="12" y="12" width="136" height="96" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+      <rect x="12" y="12" width="136" height="96" rx="12" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
       {motif === 'lattice' || motif === 'lingual' ? (
         <>
           <circle cx="44" cy="40" r="6" stroke="currentColor" strokeWidth="1.5" />
@@ -59,8 +59,8 @@ function MotifSvg({ motif }: { motif: ResearchArea['motif'] }) {
         </>
       ) : motif === 'crossmodal' || motif === 'spatial' ? (
         <>
-          <rect x="34" y="28" width="44" height="44" stroke="currentColor" strokeWidth="1.4" />
-          <rect x="64" y="46" width="58" height="44" stroke="currentColor" strokeWidth="1.4" />
+          <rect x="34" y="28" width="44" height="44" rx="8" stroke="currentColor" strokeWidth="1.4" />
+          <rect x="64" y="46" width="58" height="44" rx="8" stroke="currentColor" strokeWidth="1.4" />
           <line x1="34" y1="28" x2="64" y2="46" stroke="currentColor" strokeWidth="1" />
           <line x1="78" y1="72" x2="122" y2="90" stroke="currentColor" strokeWidth="1" />
         </>
